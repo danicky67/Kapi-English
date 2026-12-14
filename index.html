@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="kapi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>Kapi English | Aprende a tu ritmo</title>
+  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ruta.js" defer></script>
+  <script src="accounts.js" defer></script>
+  <script src="voz-auto.js" defer></script>
+  <script src="errores.js" defer></script>
+  <script src="mundo.js" defer></script>
+  <script src="diseno.js" defer></script>
+  <script src="aventura.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Kapi English, inicio"><img src="kapi.svg" alt=""><span>Kapi<span class="brand-accent"> English</span><small>Little steps, big words.</small></span></a>
+    <div class="top-stats"><button class="btn btn-outline account-button" id="account-link" type="button">Cuenta</button><span id="top-xp">0 XP</span><span id="top-streak">0 días de racha</span></div>
+  </header>
+  <section id="account-screen" class="account-screen" hidden aria-labelledby="account-title">
+    <div class="card account-panel">
+      <img src="kapi.svg" alt="" class="account-mascot">
+      <p class="eyebrow">TU AVENTURA EMPIEZA AQUÍ</p>
+      <h1 id="account-title">Tu cuenta de Kapi</h1>
+      <p class="muted" id="account-description">Guarda tu progreso y aprende desde cualquier dispositivo.</p>
+      <form id="account-form" class="form-grid account-form" hidden>
+        <label for="account-email">Correo electrónico</label>
+        <input id="account-email" type="email" class="input" autocomplete="email" required>
+        <label for="account-password">Contraseña (mínimo 8 caracteres)</label>
+        <input id="account-password" type="password" class="input" autocomplete="current-password" minlength="8" required>
+        <button id="account-submit" class="btn btn-primary" type="submit">Iniciar sesión</button>
+        <button id="account-switch" class="btn btn-outline" type="button">Crear una cuenta</button>
+      </form>
+      <p id="account-status" class="feedback" role="status"></p>
+      <button id="account-retry" type="button" class="btn btn-outline" hidden>Reintentar conexión</button>
+      <button id="account-local" type="button" class="btn btn-outline" hidden>Volver a la demo local</button>
+      <button id="account-signout" type="button" class="btn btn-outline" hidden>Cerrar sesión</button>
+    </div>
+  </section>
+  <div class="layout" id="app-layout">
+    <nav class="sidebar" aria-label="Menú principal">
+      <button class="nav-link active" data-page="inicio">⌂ <span>Inicio</span></button>
+      <button class="nav-link" data-page="leccion">◉ <span>Clase diaria</span></button>
+      <button class="nav-link" data-page="voz">◖ <span>Hablar</span></button>
+      <button class="nav-link" data-page="juegos">◇ <span>Minijuegos</span></button>
+      <button class="nav-link" data-page="progreso">▥ <span>Progreso</span></button>
+      <button class="nav-link" data-page="perfil">◎ <span>Mi perfil</span></button>
+      <div class="side-note">TU COMPAÑERO DE IDIOMAS<br><strong>Un poquito cada día.</strong></div>
+    </nav>
+    <main id="contenido" tabindex="-1">
+      <section id="inicio" class="page">
+        <p class="eyebrow">APRENDE A TU RITMO</p>
+        <h1 id="welcome">¡Hola! Soy Kapi.</h1>
+        <p class="muted">Tu camino hacia un inglés más natural empieza aquí.</p>
+        <div class="hero-panel">
+          <div><span class="tag" id="hero-level">TU PRIMER PASO</span><h2>Small steps.<br>Big adventures.</h2><p id="hero-message">Vamos a conocernos y a preparar tus primeras clases de inglés.</p><button class="btn btn-primary" id="hero-action">Crear mi perfil</button></div>
+          <img class="mascot" src="kapi.svg" alt="Kapi, una capibara con una hoja en la cabeza">
+        </div>
+        <div class="section-head"><h2>Tu plan de hoy</h2><span class="muted" id="today-label"></span></div>
+        <div class="goal card"><div><strong id="goal-title">Tu objetivo diario</strong><p id="goal-text" class="muted">Crea un perfil para personalizar tu objetivo.</p></div><progress id="goal-progress" max="100" value="0" aria-label="Progreso del objetivo diario"></progress></div>
+        <div class="activity-grid">
+          <article class="card activity"><span class="activity-icon">Aa</span><h3>Clase diaria</h3><p>Vocabulario y gramática adaptados a tu nivel.</p><button class="btn btn-outline" data-go="leccion">Empezar clase</button></article>
+          <article class="card activity"><span class="activity-icon">♪</span><h3>Habla con Kapi</h3><p>Escucha, repite frases y practica tu inglés.</p><button class="btn btn-outline" data-go="voz">Practicar voz</button></article>
+          <article class="card activity"><span class="activity-icon">◇</span><h3>Une las tarjetas</h3><p>Relaciona palabras en inglés con su traducción.</p><button class="btn btn-outline" data-go="juegos">Jugar</button></article>
+        </div>
+      </section>
+      <section id="perfil" class="page" hidden>
+        <p class="eyebrow">PERSONALIZA TU EXPERIENCIA</p><h1>Mi perfil</h1><p class="muted" id="profile-mode">Perfil local de demostración.</p>
+        <p id="cloud-status" role="status" class="feedback" hidden></p>
+        <div class="actions" id="cloud-actions" hidden><button class="btn btn-outline" id="sync-retry" type="button">Sincronizar ahora</button><button class="btn btn-outline" id="import-local" type="button" hidden>Importar progreso de esta demo</button></div>
+        <form id="profile-form" class="card form-grid">
+          <label for="nombre">¿Cómo te llamas?</label><input id="nombre" class="input" maxlength="40" autocomplete="given-name" required placeholder="Tu nombre">
+          <label for="nivel">¿Qué nivel crees que tienes?</label><select id="nivel" class="select"><option value="A1">A1 · Empiezo desde cero</option><option value="A2">A2 · Sé algo de inglés</option><option value="B1">B1 · Puedo mantener conversaciones sencillas</option></select>
+          <label for="objetivo">¿Por qué quieres aprender?</label><select id="objetivo" class="select"><option value="Conversación">Conversación cotidiana</option><option value="Viajes">Viajes</option><option value="Trabajo">Trabajo y estudios</option><option value="Vocabulario">Vocabulario</option></select>
+          <label for="minutos">Objetivo diario</label><select id="minutos" class="select"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option></select>
+          <label for="acento">Voz de ejemplo</label><select id="acento" class="select"><option value="en-GB">Inglés británico</option><option value="en-US">Inglés americano</option></select>
+          <div class="actions"><button class="btn btn-primary" type="submit">Guardar perfil y hacer test</button><button type="button" class="btn btn-outline" id="save-only">Guardar sin test</button></div>
+          <p id="profile-status" role="status" class="feedback"></p>
+        </form>
+        <div id="placement" class="card" hidden><h2>Test inicial</h2><p class="muted">6 preguntas para orientarte. No es una certificación oficial.</p><div id="test-content"></div></div>
+      </section>
+      <section id="leccion" class="page" hidden>
+        <p class="eyebrow">UN PASO MÁS</p><h1>Clase diaria</h1><p id="lesson-subtitle" class="muted"></p>
+        <div class="card exercise"><div class="exercise-top"><span id="lesson-counter" class="tag"></span><span id="lesson-score"></span></div><progress id="lesson-progress" max="100" value="0" aria-label="Progreso de la lección"></progress><div id="lesson-content"></div><p id="lesson-feedback" class="feedback" role="status"></p><button id="lesson-next" class="btn btn-primary" hidden>Siguiente</button></div>
+      </section>
+      <section id="voz" class="page" hidden>
+        <p class="eyebrow">ATRÉVETE A HABLAR</p><h1>Practica con Kapi</h1><p class="muted">Escucha una frase y trata de repetirla. Puedes escribirla si tu navegador no admite el micrófono.</p>
+        <div class="card voice-card"><img src="kapi.svg" class="voice-mascot" alt="Kapi escuchando"><span class="tag" id="voice-level">A1</span><h2 id="voice-phrase"></h2><p id="voice-translation" class="muted"></p><div class="actions center"><button id="listen" class="btn btn-outline">Escuchar frase</button><button id="record" class="btn btn-primary">Activar micrófono</button></div><p id="voice-status" role="status" class="feedback"></p><label for="spoken">Tu frase reconocida o escrita</label><input id="spoken" class="input" placeholder="Escribe la frase en inglés"><div class="actions center"><button class="btn btn-primary" id="check-voice">Comprobar frase</button><button class="btn btn-outline" id="next-voice">Otra frase</button></div><p id="voice-feedback" class="feedback" role="status"></p><small class="muted">Se compara el texto reconocido, no se mide la pronunciación fonética. El navegador puede utilizar servicios de voz en línea.</small></div>
+      </section>
+      <section id="juegos" class="page" hidden>
+        <p class="eyebrow">APRENDER JUGANDO</p><h1>Une las tarjetas</h1><p class="muted">Elige una palabra en inglés y su traducción al español.</p>
+        <div class="card"><div class="exercise-top"><strong id="match-score">0/5 parejas</strong><button class="btn btn-outline" id="restart-game">Nueva partida</button></div><div class="match-grid"><div><h3>English</h3><div id="english-cards" class="match-column"></div></div><div><h3>Español</h3><div id="spanish-cards" class="match-column"></div></div></div><p id="match-feedback" class="feedback" role="status"></p></div>
+      </section>
+      <section id="progreso" class="page" hidden>
+        <p class="eyebrow">MIRA TODO LO QUE HAS AVANZADO</p><h1>Tu progreso</h1><div class="activity-grid" id="progress-stats"></div><div class="card"><h2>Vocabulario practicado</h2><div id="known-words" class="word-list"></div></div><div class="card"><h2>Últimos 7 días</h2><div id="week-history" class="week-history"></div></div>
+      </section>
+    </main>
+  </div>
+  <footer>Kapi English · Versión 0.2 · Hecho por Daniel González Roca</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@plugin "daisyui" { themes: false; }
+@plugin "daisyui/theme" {
+  name: "kapi";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f8f5ed;
+  --color-base-200: #e7ecd9;
+  --color-base-300: #ded8c9;
+  --color-base-content: #302f27;
+  --color-primary: #31694b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #b98658;
+  --color-secondary-content: #302f27;
+  --color-accent: #ffedc5;
+  --color-accent-content: #302f27;
+  --radius-field: 0.65rem;
+  --radius-box: 1rem;
+}

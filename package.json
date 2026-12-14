@@ -1,0 +1,14 @@
+{
+  "name": "kapi-english",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./input.css -o ./output.css",
+    "dev": "npx @tailwindcss/cli -i ./input.css -o ./output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/cli": "^4.0.0",
+    "daisyui": "^5.0.0"
+  }
+}
